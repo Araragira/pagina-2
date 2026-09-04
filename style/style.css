@@ -303,6 +303,12 @@ input[type="number"] {
     margin-top: 4px;
 }
 
+.bx {
+    font-size: 30px;
+    position: absolute;
+
+}
+
 @media (max-width: 800px) {
     .main {
         grid-template-columns: 1fr;
