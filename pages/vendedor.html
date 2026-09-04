@@ -81,7 +81,7 @@
             }
         }
 
-        function render(lista = inventario) {
+        function mostrar(lista = inventario) {
             const cont = document.getElementById("products");
             cont.innerHTML = "";
             lista.forEach(p => {
@@ -96,7 +96,7 @@
 
         function filtrar() {
             const t = document.getElementById("buscador").value.toLowerCase();
-            render(inventario.filter(p => p.nombre.toLowerCase().includes(t)));
+            mostrar(inventario.filter(p => p.nombre.toLowerCase().includes(t)));
         }
 
         function agregar(p) {
@@ -156,11 +156,11 @@
             document.getElementById("successMsg").style.display = "block";
             setTimeout(() => {
                 limpiar();
-                render();
+                mostrar();
             }, 1000);
         }
 
-        render();
+        mostrar();
     </script>
 </body>
 

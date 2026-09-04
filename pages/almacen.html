@@ -76,7 +76,7 @@
             if (document.getElementById("passwordInput").value === PASSWORD) {
                 document.getElementById("loginOverlay").style.display = "none";
                 intentos = 0;
-                render();
+                mostrar();
             } else {
                 intentos++;
                 document.getElementById("loginError").style.display = "block";
@@ -85,7 +85,7 @@
             }
         }
 
-        function render() {
+        function mostrar() {
             const tbody = document.getElementById("tabla");
             tbody.innerHTML = inventario.map((p, i) => `
         <tr>
@@ -104,7 +104,7 @@
             inventario[i].stock += cant;
             if (inventario[i].stock < 0) inventario[i].stock = 0;
             localStorage.setItem("inventario", JSON.stringify(inventario));
-            render();
+            mostrar();
         }
 
         function agregar() {
@@ -123,7 +123,7 @@
             document.getElementById("nombre").value = "";
             document.getElementById("precio").value = "";
             document.getElementById("stock").value = "";
-            render();
+            mostrar();
         }
     </script>
 </body>
