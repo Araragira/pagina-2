@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar productos - Vivileza</title>
+    <link rel="stylesheet" href="../style/estilos.css">
+    <script src="../java/script.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Librería y Piñatería Vivileza</h1>
+        <p>Buscar productos</p>
+    </header>
+
+    <nav>
+        <a href="../index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="buscar.html">Buscar</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="pagos.html">Pagos</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main class="seccion">
+
+        <h2>Buscar productos</h2>
+
+        <input type="text" id="busqueda" class="buscador" placeholder="Buscar por nombre..." onkeyup="buscarProducto()">
+
+        <select id="categoria" class="buscador" onchange="buscarProducto()">
+            <option value="todos">Todas las categorías</option>
+            <option value="Librería">Librería</option>
+            <option value="Piñatería">Piñatería</option>
+        </select>
+
+        <div id="resultado" class="productos"></div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Librería y Piñatería Vivileza</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Vivileza</title>
+    <link rel="stylesheet" href="../style/estilos.css">
+    <script src="../java/script.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Librería y Piñatería Vivileza</h1>
+        <p>Lista de productos</p>
+    </header>
+
+    <nav>
+        <a href="../index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="buscar.html">Buscar</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="pagos.html">Pagos</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main class="seccion">
+
+        <h2>Productos</h2>
+
+        <div class="productos">
+
+            <div class="producto">
+                <div class="imagen">📓</div>
+                <h3>Cuaderno</h3>
+                <p>Categoría: Librería</p>
+                <p class="precio">S/ 8.00</p>
+                <button onclick="agregarCarrito('Cuaderno', 8)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <div class="imagen">🖍️</div>
+                <h3>Colores</h3>
+                <p>Categoría: Librería</p>
+                <p class="precio">S/ 12.00</p>
+                <button onclick="agregarCarrito('Colores', 12)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <div class="imagen">✏️</div>
+                <h3>Lapicero</h3>
+                <p>Categoría: Librería</p>
+                <p class="precio">S/ 3.50</p>
+                <button onclick="agregarCarrito('Lapicero', 3.50)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <div class="imagen">🎒</div>
+                <h3>Mochila</h3>
+                <p>Categoría: Librería</p>
+                <p class="precio">S/ 45.00</p>
+                <button onclick="agregarCarrito('Mochila', 45)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <div class="imagen">🎈</div>
+                <h3>Globos</h3>
+                <p>Categoría: Piñatería</p>
+                <p class="precio">S/ 10.00</p>
+                <button onclick="agregarCarrito('Globos', 10)">Agregar al carrito</button>
+            </div>
+
+            <div class="producto">
+                <div class="imagen">🎊</div>
+                <h3>Piñata</h3>
+                <p>Categoría: Piñatería</p>
+                <p class="precio">S/ 35.00</p>
+                <button onclick="agregarCarrito('Piñata', 35)">Agregar al carrito</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Librería y Piñatería Vivileza</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
