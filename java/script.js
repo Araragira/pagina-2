@@ -22,9 +22,14 @@ function guardarCarrito(carrito) { localStorage.setItem("carrito", JSON.stringif
 
 function agregarCarrito(nombre, precio) {
     const carrito = obtenerCarrito();
-    carrito.push({ nombre, precio });
+    const existe = carrito.find(p => p.nombre === nombre);
+    if (existe) {
+        existe.cantidad = (existe.cantidad || 1) + 1;
+    } else {
+        carrito.push({ nombre, precio, cantidad: 1 });
+    }
     guardarCarrito(carrito);
-    alert(nombre + " fue agregado al carrito.");
+    if (typeof mostrarCarrito === "function") mostrarCarrito();
 }
 
 function mostrarCarrito() {
@@ -39,14 +44,45 @@ function mostrarCarrito() {
     }
     contenedor.innerHTML = "";
     carrito.forEach((p, i) => {
-        total += p.precio;
+        p.cantidad = p.cantidad || 1;
+        const subtotal = p.precio * p.cantidad;
+        total += subtotal;
         const el = document.createElement("div");
-        el.className = "tarjeta";
-        el.style.marginBottom = "12px";
-        el.innerHTML = `<h3>${p.nombre}</h3><p>Precio: S/ ${p.precio.toFixed(2)}</p><button onclick="eliminarProducto(${i})">Eliminar</button>`;
+        el.className = "tarjeta item-carrito";
+        el.innerHTML = `
+            <div class="item-cabecera">
+                <h3>${p.nombre}</h3>
+                <button class="btn-eliminar" onclick="eliminarProducto(${i})">Eliminar</button>
+            </div>
+            <p class="item-precio">Precio unitario: S/ ${p.precio.toFixed(2)}</p>
+            <div class="item-controles">
+                <div class="cantidad-control">
+                    <button type="button" onclick="disminuirCantidad(${i})" aria-label="Quitar una unidad">−</button>
+                    <span class="cantidad-valor" id="cant-${i}">${p.cantidad}</span>
+                    <button type="button" onclick="aumentarCantidad(${i})" aria-label="Agregar una unidad">+</button>
+                </div>
+                <span class="item-subtotal">Subtotal: S/ ${subtotal.toFixed(2)}</span>
+            </div>`;
         contenedor.appendChild(el);
     });
     document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function aumentarCantidad(i) {
+    const carrito = obtenerCarrito();
+    carrito[i].cantidad = (carrito[i].cantidad || 1) + 1;
+    guardarCarrito(carrito);
+    mostrarCarrito();
+}
+
+function disminuirCantidad(i) {
+    const carrito = obtenerCarrito();
+    carrito[i].cantidad = (carrito[i].cantidad || 1) - 1;
+    if (carrito[i].cantidad <= 0) {
+        carrito.splice(i, 1);
+    }
+    guardarCarrito(carrito);
+    mostrarCarrito();
 }
 
 function eliminarProducto(i) {

@@ -290,3 +290,36 @@ footer strong { color: #fff; }
     .chatbot-contenedor { right: 12px; bottom: 12px; }
     .ventana-chat { width: min(330px, calc(100vw - 30px)); }
 }
+
+/* ---------- Carrito: selector de cantidad ---------- */
+.item-carrito { margin-bottom: 14px; padding: 20px 22px; }
+.item-cabecera {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.item-cabecera h3 { color: var(--navy); font-size: 1.05rem; margin-bottom: 4px; }
+.item-precio { color: var(--muted); font-size: .88rem; margin-bottom: 14px; }
+.item-controles {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap;
+}
+.cantidad-control {
+    display: inline-flex; align-items: center;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    background: #fff;
+}
+.cantidad-control button {
+    background: #eef3f8; color: var(--navy);
+    border: none; width: 38px; height: 36px;
+    font-size: 1.1rem; font-weight: 800; padding: 0; border-radius: 0;
+}
+.cantidad-control button:hover { background: var(--orange); color: #fff; }
+.cantidad-valor {
+    min-width: 42px; text-align: center;
+    font-weight: 800; color: var(--navy); font-size: 1rem;
+}
+.item-subtotal { font-weight: 800; color: var(--green); }
+.btn-eliminar {
+    background: var(--red); padding: 8px 14px; font-size: .8rem;
+    border-radius: 8px; white-space: nowrap;
+}
+.btn-eliminar:hover { background: #a93226; }
