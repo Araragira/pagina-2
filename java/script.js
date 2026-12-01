@@ -1,7 +1,4 @@
-/* =========================================================
-   Datos de demostración tomados de la base LibreriaVivilezaDB
-   (sin conexión a la base: solo datos estáticos)
-   ========================================================= */
+/* Vivileza */
 const productos = [
     { nombre: "Papel bond A4 75g", categoria: "Papelería y Archivos", precio: 22.00, icono: "A4" },
     { nombre: "Cuaderno Cuadriculado A4 170 hojas", categoria: "Cuadernos y Libretas", precio: 25.50, icono: "CUA" },
@@ -194,3 +191,55 @@ function enviarMensaje() {
     }, 500);
 }
 function enviarConEnter(e) { if (e.key === "Enter") enviarMensaje(); }
+
+/* ---------- Libro de reclamaciones ---------- */
+function enviarReclamacion() {
+    const nombre = document.getElementById("recNombre").value.trim();
+    const correo = document.getElementById("recCorreo").value.trim();
+    const tipo = document.getElementById("recTipo").value;
+    const detalle = document.getElementById("recDetalle").value.trim();
+    if (!nombre || !correo || !detalle) return alert("Complete nombre, correo y detalle.");
+
+    const lista = JSON.parse(localStorage.getItem("reclamaciones")) || [];
+    const codigo = "REC-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" +
+                   String(lista.length + 1).padStart(4, "0");
+    lista.unshift({ codigo, nombre, correo, tipo, detalle, fecha: new Date().toLocaleString("es-PE") });
+    localStorage.setItem("reclamaciones", JSON.stringify(lista));
+
+    document.getElementById("recCodigo").textContent = codigo;
+    document.getElementById("recConfirmacion").style.display = "block";
+    document.getElementById("recNombre").value = "";
+    document.getElementById("recCorreo").value = "";
+    document.getElementById("recDetalle").value = "";
+}
+
+/* ---------- Flotantes en todas las páginas ---------- */
+function crearFlotantes() {
+    if (document.querySelector(".chatbot-contenedor")) return;
+
+    const libro = document.createElement("a");
+    libro.href = "reclamaciones.html";
+    libro.className = "libro-reclamaciones";
+    libro.title = "Libro de reclamaciones";
+    libro.innerHTML = '<div class="icono-libro">VR</div><span>Libro de<br>reclamaciones<br>virtual</span>';
+
+    const chat = document.createElement("div");
+    chat.className = "chatbot-contenedor";
+    chat.innerHTML = `
+        <button class="boton-chatbot" onclick="abrirChat()" aria-label="Abrir chat">VV</button>
+        <div class="texto-chatbot">Chat <span></span></div>
+        <div class="ventana-chat" id="ventanaChat">
+            <div class="chat-header"><strong>Chat Vivileza</strong><button onclick="cerrarChat()">✖</button></div>
+            <div class="chat-mensajes" id="chatMensajes">
+                <div class="mensaje-bot">Hola. ¿Buscas útiles escolares o artículos para una celebración?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="mensajeUsuario" placeholder="Escribe tu mensaje..." onkeypress="enviarConEnter(event)">
+                <button onclick="enviarMensaje()">Enviar</button>
+            </div>
+        </div>`;
+
+    document.body.appendChild(libro);
+    document.body.appendChild(chat);
+}
+document.addEventListener("DOMContentLoaded", crearFlotantes);

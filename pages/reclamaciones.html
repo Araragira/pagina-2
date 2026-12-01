@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libro de reclamaciones | Librería Vivileza</title>
+    <link rel="stylesheet" href="../style/estilos.css">
+    <script src="../java/script.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Librería y Piñatería Vivileza</h1>
+        <p>Libro de reclamaciones y sugerencias</p>
+    </header>
+
+    <nav>
+        <a href="../index.html">Inicio</a>
+        <a href="productos.html">Productos</a>
+        <a href="buscar.html">Buscar</a>
+        <a href="carrito.html">Carrito</a>
+        <a href="pagos.html">Pagos</a>
+        <a href="login.html">Iniciar sesión</a>
+        <a href="contacto.html">Contacto</a>
+    </nav>
+
+    <main class="seccion">
+        <h2>Libro de reclamaciones</h2>
+        <p style="color:#4a5f6e; margin-bottom:24px">Registra tu reclamo o sugerencia. Recibirás un código de referencia al finalizar.</p>
+
+        <div class="formulario">
+            <input type="text" id="recNombre" placeholder="Nombre completo">
+            <input type="email" id="recCorreo" placeholder="Correo electrónico">
+            <select id="recTipo">
+                <option value="Reclamo">Reclamo</option>
+                <option value="Sugerencia">Sugerencia</option>
+                <option value="Felicitación">Felicitación</option>
+            </select>
+            <textarea id="recDetalle" placeholder="Escribe tu reclamo o sugerencia"></textarea>
+            <button onclick="enviarReclamacion()">Registrar</button>
+
+            <div id="recConfirmacion" style="display:none; margin-top:18px; border:1px solid var(--moss); padding:14px; border-radius:9px">
+                <strong>Registro enviado.</strong><br>
+                Código: <span id="recCodigo" style="color:var(--vermilion); font-weight:700"></span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>© 2026 Librería y Piñatería Vivileza</strong> · Lima, Perú</p>
+    </footer>
+
+</body>
+</html>
