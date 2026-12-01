@@ -1,0 +1,160 @@
+/* =========================================================
+   Datos de demostración tomados de la base LibreriaVivilezaDB
+   (sin conexión a la base: solo datos estáticos)
+   ========================================================= */
+const productos = [
+    { nombre: "Papel bond A4 75g", categoria: "Papelería y Archivos", precio: 22.00, icono: "📄" },
+    { nombre: "Cuaderno Cuadriculado A4 170 hojas", categoria: "Cuadernos y Libretas", precio: 25.50, icono: "📓" },
+    { nombre: "Lapicero Faber Castell Trilux x12", categoria: "Escritura", precio: 9.80, icono: "🖊️" },
+    { nombre: "Plumón Crayola Super Tips x100", categoria: "Escritura", precio: 109.90, icono: "🖍️" },
+    { nombre: "Piñata Unicornio", categoria: "Piñatas", precio: 25.00, icono: "🎊" },
+    { nombre: "Piñata Dinosaurio", categoria: "Piñatas", precio: 26.00, icono: "🦖" },
+    { nombre: "Globos Metalizados Pack 10", categoria: "Globos", precio: 15.00, icono: "🎈" },
+    { nombre: "Globos Látex Surtidos Pack 50", categoria: "Globos", precio: 12.00, icono: "🎈" },
+    { nombre: "Serpentinas de Colores", categoria: "Decoración", precio: 7.00, icono: "🎀" },
+    { nombre: "Confeti Multicolor", categoria: "Decoración", precio: 5.50, icono: "✨" },
+    { nombre: "Velas Número 0-9", categoria: "Repostería", precio: 3.50, icono: "🕯️" },
+    { nombre: "Platos Desechables Pack 20", categoria: "Desechables", precio: 10.00, icono: "🍽️" }
+];
+
+function obtenerCarrito() { return JSON.parse(localStorage.getItem("carrito")) || []; }
+function guardarCarrito(carrito) { localStorage.setItem("carrito", JSON.stringify(carrito)); }
+
+function agregarCarrito(nombre, precio) {
+    const carrito = obtenerCarrito();
+    carrito.push({ nombre, precio });
+    guardarCarrito(carrito);
+    alert(nombre + " fue agregado al carrito.");
+}
+
+function mostrarCarrito() {
+    const carrito = obtenerCarrito();
+    const contenedor = document.getElementById("carrito");
+    if (!contenedor) return;
+    let total = 0;
+    if (carrito.length === 0) {
+        contenedor.innerHTML = "<p style='color:#6b7c93'>El carrito está vacío.</p>";
+        document.getElementById("total").textContent = "0.00";
+        return;
+    }
+    contenedor.innerHTML = "";
+    carrito.forEach((p, i) => {
+        total += p.precio;
+        const el = document.createElement("div");
+        el.className = "tarjeta";
+        el.style.marginBottom = "12px";
+        el.innerHTML = `<h3>${p.nombre}</h3><p>Precio: S/ ${p.precio.toFixed(2)}</p><button onclick="eliminarProducto(${i})">Eliminar</button>`;
+        contenedor.appendChild(el);
+    });
+    document.getElementById("total").textContent = total.toFixed(2);
+}
+
+function eliminarProducto(i) {
+    const carrito = obtenerCarrito();
+    carrito.splice(i, 1);
+    guardarCarrito(carrito);
+    mostrarCarrito();
+}
+
+function cargarDestacados() {
+    const cont = document.getElementById("destacados");
+    if (!cont) return;
+    cont.innerHTML = productos.slice(0, 6).map(p => `
+        <div class="producto">
+            <div class="imagen">${p.icono}</div>
+            <h3>${p.nombre}</h3>
+            <p>Categoría: ${p.categoria}</p>
+            <p class="precio">S/ ${p.precio.toFixed(2)}</p>
+            <button onclick="agregarCarrito('${p.nombre}', ${p.precio})">Agregar al carrito</button>
+        </div>`).join("");
+}
+
+function buscarProducto() {
+    const texto = document.getElementById("busqueda").value.toLowerCase();
+    const categoria = document.getElementById("categoria").value;
+    const resultado = document.getElementById("resultado");
+    resultado.innerHTML = "";
+    const Cats = [...new Set(productos.map(p => p.categoria))];
+    const sel = document.getElementById("categoria");
+    if (sel.options.length <= Cats.length + 1) {
+        sel.innerHTML = '<option value="todos">Todas las categorías</option>' +
+            Cats.map(c => `<option value="${c}">${c}</option>`).join("");
+        sel.value = categoria;
+    }
+    const encontrados = productos.filter(p =>
+        p.nombre.toLowerCase().includes(texto) &&
+        (categoria === "todos" || p.categoria === categoria)
+    );
+    if (encontrados.length === 0) {
+        resultado.innerHTML = "<p>No se encontraron productos.</p>";
+        return;
+    }
+    resultado.innerHTML = encontrados.map(p => `
+        <div class="producto">
+            <div class="imagen">${p.icono}</div>
+            <h3>${p.nombre}</h3>
+            <p>Categoría: ${p.categoria}</p>
+            <p class="precio">S/ ${p.precio.toFixed(2)}</p>
+            <button onclick="agregarCarrito('${p.nombre}', ${p.precio})">Agregar al carrito</button>
+        </div>`).join("");
+}
+
+function realizarPago() {
+    const opciones = document.getElementsByName("pago");
+    let metodo = "";
+    for (const opcion of opciones) if (opcion.checked) metodo = opcion.value;
+    if (metodo === "") return alert("Seleccione un método de pago.");
+    if (obtenerCarrito().length === 0) return alert("El carrito está vacío.");
+    alert("Pago realizado correctamente.\nMétodo: " + metodo);
+    localStorage.removeItem("carrito");
+}
+
+function registrarUsuario() {
+    const nombre = document.getElementById("registroNombre").value;
+    const correo = document.getElementById("registroCorreo").value;
+    const clave = document.getElementById("registroClave").value;
+    if (!nombre || !correo || !clave) return alert("Complete todos los campos.");
+    localStorage.setItem("usuario", JSON.stringify({ nombre, correo, clave }));
+    alert("Registro realizado correctamente.");
+    window.location.href = "login.html";
+}
+
+function iniciarSesion() {
+    const correo = document.getElementById("loginCorreo").value;
+    const clave = document.getElementById("loginClave").value;
+    const usuario = JSON.parse(localStorage.getItem("usuario"));
+    if (usuario === null) return alert("No existe un usuario registrado.");
+    if (correo === usuario.correo && clave === usuario.clave) {
+        alert("Bienvenido, " + usuario.nombre);
+        window.location.href = "../index.html";
+    } else {
+        alert("Correo o contraseña incorrectos.");
+    }
+}
+
+function enviarMensajeContacto() {
+    const nombre = document.getElementById("nombreContacto").value;
+    const correo = document.getElementById("correoContacto").value;
+    const mensaje = document.getElementById("mensajeContacto").value;
+    if (!nombre || !correo || !mensaje) return alert("Complete todos los campos.");
+    alert("Mensaje enviado correctamente.");
+    document.getElementById("nombreContacto").value = "";
+    document.getElementById("correoContacto").value = "";
+    document.getElementById("mensajeContacto").value = "";
+}
+
+function abrirChat() { document.getElementById("ventanaChat").style.display = "block"; }
+function cerrarChat() { document.getElementById("ventanaChat").style.display = "none"; }
+function enviarMensaje() {
+    const input = document.getElementById("mensajeUsuario");
+    const mensaje = input.value.trim();
+    if (mensaje === "") return;
+    const chat = document.getElementById("chatMensajes");
+    chat.innerHTML += `<div class="mensaje-usuario">${mensaje}</div>`;
+    input.value = "";
+    setTimeout(() => {
+        chat.innerHTML += `<div class="mensaje-bot">Gracias por tu mensaje. 😊 Pronto podremos ayudarte.</div>`;
+        chat.scrollTop = chat.scrollHeight;
+    }, 500);
+}
+function enviarConEnter(e) { if (e.key === "Enter") enviarMensaje(); }
