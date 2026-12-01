@@ -22,6 +22,8 @@ body {
     font-size: 15px;
     line-height: 1.65;
     min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 h1, h2, h3 {
     font-family: Georgia, "Times New Roman", serif;
@@ -33,16 +35,17 @@ h1, h2, h3 {
 header {
     background: var(--ink);
     color: #fff;
-    padding: 36px 5vw 28px;
+    padding: 28px 5vw 22px;
     text-align: left;
     border-bottom: 5px solid var(--vermilion);
 }
-header h1 { font-size: 2.7rem; line-height: 1; margin-bottom: 8px; }
-header p { color: #c8d4de; font-size: .92rem; max-width: 620px; }
+header h1 { font-size: 2.1rem; line-height: 1.1; margin-bottom: 6px; }
+header p { color: #c8d4de; font-size: .88rem; max-width: 620px; }
 
 /* ---------- Navegación ---------- */
 nav {
     display: flex;
+    justify-content: center;
     gap: 0;
     background: var(--card);
     border-bottom: 1px solid var(--line);
@@ -114,6 +117,24 @@ main.inicio {
     border-top: 1px solid var(--line);
 }
 .seccion h2 { font-size: 2rem; margin-bottom: 26px; }
+
+/* Páginas interiores: una lámina de contenido que llena la pantalla */
+main.seccion {
+    width: min(1180px, 90vw);
+    max-width: none;
+    margin: 34px auto;
+    padding: 40px 44px;
+    min-height: 440px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--vermilion);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+main.seccion > h2 { margin-bottom: 28px; }
+main.seccion .buscador { display: block; margin: 8px 0 18px; }
+#resultado { min-height: 220px; }
+#carrito { min-height: 180px; }
 .contenedor {
     display: grid;
     grid-template-columns: 1.3fr .9fr 1fr;
@@ -202,9 +223,10 @@ select, .chat-input input {
 /* ---------- Footer ---------- */
 footer {
     background: var(--ink); color: #c4d0da;
-    padding: 34px 5vw; text-align: left;
+    padding: 30px 5vw; text-align: left;
     border-top: 5px solid var(--vermilion);
     font-size: .85rem;
+    margin-top: auto;
 }
 footer strong { color: #fff; font-family: Georgia, serif; font-size: 1.05rem; }
 
