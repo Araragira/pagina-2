@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Librería y Piñatería Vivileza: útiles escolares, artículos de oficina y todo para tus celebraciones.">
-    <title>Inicio | Librería Vivileza</title>
+    <title>Inicio - Vivileza</title>
     <link rel="stylesheet" href="style/estilos.css">
     <script src="java/script.js" defer></script>
 </head>
-<body onload="cargarDestacados()">
+
+<body>
 
     <header>
-        <h1>Vivileza</h1>
-        <p>Librería y piñatería en Lima · Atención de lunes a sábado, 9:00 a 20:00</p>
+        <h1>Librería y Piñatería Vivileza</h1>
+        <p>Todo para tus estudios y celebraciones</p>
     </header>
 
     <nav>
-        <a href="index.html" class="activo">Inicio</a>
+        <a href="index.html">Inicio</a>
         <a href="pages/productos.html">Productos</a>
         <a href="pages/buscar.html">Buscar</a>
         <a href="pages/carrito.html">Carrito</a>
@@ -26,71 +27,82 @@
     </nav>
 
     <main class="inicio">
-        <div class="hero-texto">
-            <span class="eyebrow">Librería + Piñatería</span>
-            <h2>Todo para tus estudios y celebraciones</h2>
-            <p>Papel bond A4 desde S/ 22.00, cuadernos desde S/ 25.50 y piñatas desde S/ 25.00. Precios claros y stock disponible para que elijas con confianza.</p>
-            <a href="pages/productos.html" class="boton">Ver catálogo</a>
-        </div>
+        <h2>Bienvenidos a Vivileza</h2>
 
-        <aside class="hero-art">
-            <h3>Lo más buscado esta semana</h3>
-            <div class="hero-art-producto"><span>A4 · Papel bond 75g</span><strong>S/ 22.00</strong></div>
-            <div class="hero-art-producto"><span>CUA · Cuaderno 170 hojas</span><strong>S/ 25.50</strong></div>
-            <div class="hero-art-producto"><span>UNI · Piñata Unicornio</span><strong>S/ 25.00</strong></div>
-            <div class="hero-art-producto"><span>MET · Globos Pack 10</span><strong>S/ 15.00</strong></div>
-        </aside>
+        <p>
+            Somos una librería y piñatería dedicada a ofrecer
+            productos escolares, artículos de librería y productos
+            para celebraciones.
+        </p>
+
+        <a href="pages/productos.html" class="boton">Ver productos</a>
     </main>
 
     <section class="seccion">
-        <h2>Qué encontrarás</h2>
-        <div class="contenedor">
-            <div class="tarjeta">
-                <h3>Librería</h3>
-                <p>Cuadernos, lapiceros, plumones y papel bond. Precios desde S/ 3.50.</p>
-            </div>
-            <div class="tarjeta">
-                <h3>Piñatería</h3>
-                <p>Piñatas, globos, serpentinas y confeti para tu celebración.</p>
-            </div>
-            <div class="tarjeta">
-                <h3>Compra rápida</h3>
-                <p>Agrega productos al carrito, ajusta cantidades y paga en efectivo, Yape o Plin.</p>
-            </div>
-        </div>
-    </section>
+        <h2>¿Qué encontrarás?</h2>
 
-    <section class="seccion" style="padding-top:0">
-        <h2>Productos destacados</h2>
-        <div class="productos" id="destacados"></div>
+        <div class="contenedor">
+
+            <div class="tarjeta">
+                <h3>📚 Librería</h3>
+                <p>Útiles escolares y productos de oficina.</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>🎉 Piñatería</h3>
+                <p>Piñatas, globos y artículos para fiestas.</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>🛒 Compras</h3>
+                <p>Agrega productos a tu carrito fácilmente.</p>
+            </div>
+
+        </div>
     </section>
 
     <footer>
-        <p><strong>© 2026 Librería y Piñatería Vivileza</strong> · Lima, Perú · vivileza@gmail.com</p>
+        <p>© 2026 Librería y Piñatería Vivileza</p>
     </footer>
 
-    <a href="pages/reclamaciones.html" class="libro-reclamaciones" title="Libro de reclamaciones">
-        <div class="icono-libro">VR</div>
-        <span>Libro de<br>reclamaciones<br>virtual</span>
+    <a href="reclamaciones.html" class="libro-reclamaciones">
+        <div class="icono-libro">📖</div>
+        <span>Libro de<br>reclamaciones<br>en virtual</span>
     </a>
 
     <div class="chatbot-contenedor">
-        <button class="boton-chatbot" onclick="abrirChat()" aria-label="Abrir chat">VV</button>
-        <div class="texto-chatbot">Chatbot <span></span></div>
+
+        <button class="boton-chatbot" onclick="abrirChat()">🤖</button>
+
+        <div class="texto-chatbot">
+            Chatbot <span></span>
+        </div>
+
         <div class="ventana-chat" id="ventanaChat">
+
             <div class="chat-header">
-                <strong>Chat Vivileza</strong>
-                <button onclick="cerrarChat()" aria-label="Cerrar chat">✖</button>
+                <strong>🤖 Chatbot Vivileza</strong>
+                <button onclick="cerrarChat()">✖</button>
             </div>
+
             <div class="chat-mensajes" id="chatMensajes">
-                <div class="mensaje-bot">Hola. Bienvenido a Vivileza. ¿Buscas útiles escolares o artículos para una celebración?</div>
+                <div class="mensaje-bot">
+                    ¡Hola! 👋 Bienvenido a Librería y Piñatería Vivileza.
+                    ¿En qué puedo ayudarte?
+                </div>
             </div>
+
             <div class="chat-input">
-                <input type="text" id="mensajeUsuario" placeholder="Escribe tu mensaje..." onkeypress="enviarConEnter(event)">
+                <input type="text" id="mensajeUsuario" placeholder="Escribe tu mensaje..."
+                    onkeypress="enviarConEnter(event)">
                 <button onclick="enviarMensaje()">Enviar</button>
             </div>
+
         </div>
+
     </div>
 
+
 </body>
+
 </html>
