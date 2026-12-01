@@ -3,18 +3,18 @@
    (sin conexión a la base: solo datos estáticos)
    ========================================================= */
 const productos = [
-    { nombre: "Papel bond A4 75g", categoria: "Papelería y Archivos", precio: 22.00, icono: "📄" },
-    { nombre: "Cuaderno Cuadriculado A4 170 hojas", categoria: "Cuadernos y Libretas", precio: 25.50, icono: "📓" },
-    { nombre: "Lapicero Faber Castell Trilux x12", categoria: "Escritura", precio: 9.80, icono: "🖊️" },
-    { nombre: "Plumón Crayola Super Tips x100", categoria: "Escritura", precio: 109.90, icono: "🖍️" },
-    { nombre: "Piñata Unicornio", categoria: "Piñatas", precio: 25.00, icono: "🎊" },
-    { nombre: "Piñata Dinosaurio", categoria: "Piñatas", precio: 26.00, icono: "🦖" },
-    { nombre: "Globos Metalizados Pack 10", categoria: "Globos", precio: 15.00, icono: "🎈" },
-    { nombre: "Globos Látex Surtidos Pack 50", categoria: "Globos", precio: 12.00, icono: "🎈" },
-    { nombre: "Serpentinas de Colores", categoria: "Decoración", precio: 7.00, icono: "🎀" },
-    { nombre: "Confeti Multicolor", categoria: "Decoración", precio: 5.50, icono: "✨" },
-    { nombre: "Velas Número 0-9", categoria: "Repostería", precio: 3.50, icono: "🕯️" },
-    { nombre: "Platos Desechables Pack 20", categoria: "Desechables", precio: 10.00, icono: "🍽️" }
+    { nombre: "Papel bond A4 75g", categoria: "Papelería y Archivos", precio: 22.00, icono: "A4" },
+    { nombre: "Cuaderno Cuadriculado A4 170 hojas", categoria: "Cuadernos y Libretas", precio: 25.50, icono: "CUA" },
+    { nombre: "Lapicero Faber Castell Trilux x12", categoria: "Escritura", precio: 9.80, icono: "FAB" },
+    { nombre: "Plumón Crayola Super Tips x100", categoria: "Escritura", precio: 109.90, icono: "CRY" },
+    { nombre: "Piñata Unicornio", categoria: "Piñatas", precio: 25.00, icono: "UNI" },
+    { nombre: "Piñata Dinosaurio", categoria: "Piñatas", precio: 26.00, icono: "DIN" },
+    { nombre: "Globos Metalizados Pack 10", categoria: "Globos", precio: 15.00, icono: "MET" },
+    { nombre: "Globos Látex Surtidos Pack 50", categoria: "Globos", precio: 12.00, icono: "LAT" },
+    { nombre: "Serpentinas de Colores", categoria: "Decoración", precio: 7.00, icono: "SER" },
+    { nombre: "Confeti Multicolor", categoria: "Decoración", precio: 5.50, icono: "CON" },
+    { nombre: "Velas Número 0-9", categoria: "Repostería", precio: 3.50, icono: "VEL" },
+    { nombre: "Platos Desechables Pack 20", categoria: "Desechables", precio: 10.00, icono: "PLA" }
 ];
 
 function obtenerCarrito() { return JSON.parse(localStorage.getItem("carrito")) || []; }
@@ -189,7 +189,7 @@ function enviarMensaje() {
     chat.innerHTML += `<div class="mensaje-usuario">${mensaje}</div>`;
     input.value = "";
     setTimeout(() => {
-        chat.innerHTML += `<div class="mensaje-bot">Gracias por tu mensaje. 😊 Pronto podremos ayudarte.</div>`;
+        chat.innerHTML += `<div class="mensaje-bot">Gracias por escribirnos. Te respondemos de lunes a sábado, de 9:00 a 20:00.</div>`;
         chat.scrollTop = chat.scrollHeight;
     }, 500);
 }
